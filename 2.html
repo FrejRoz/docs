@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<!-- saved from url=(0026)https://scalp.money/2.html -->
+<html lang="tr" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Dokümantasyonu • Projenizin Adı</title>
+  <meta name="description" content="API ve sistem dokümantasyonu">
+  <style>
+    :root { --bg:#0b1017; --panel:#0f1724; --text:#e6edf3; --muted:#9fb1c1; --brand:#4f9cf9; --accent:#22c55e; --border:#243042; --badge:#1e293b; --warn:#f59e0b; }
+    [data-theme="light"] { --bg:#f7fafc; --panel:#fff; --text:#0f172a; --muted:#5b6b7b; --brand:#2563eb; --accent:#16a34a; --border:#e5e7eb; --badge:#eef2f7; --warn:#d97706; }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+    .container{display:grid;grid-template-columns:280px 1fr;min-height:100dvh}
+    @media (max-width:980px){.container{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:20}}
+    .sidebar{border-right:1px solid var(--border);background:var(--panel);padding:18px;min-height:100%}
+    .brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px color-mix(in hsl, var(--brand), transparent 80%)}
+    .brand h1{font-size:18px;margin:0}
+    .control-row{display:flex;gap:8px;align-items:center}
+    .search{flex:1;position:relative}
+    .search input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--text);outline:none}
+    .btn{border:1px solid var(--border);background:transparent;color:var(--text);padding:9px 12px;border-radius:10px;cursor:pointer}
+    .btn:hover{border-color:color-mix(in hsl, var(--border), var(--brand) 40%)}
+    nav{margin-top:12px} nav a{display:block;padding:8px 10px;color:var(--text);text-decoration:none;border-radius:8px} nav a:hover{background:color-mix(in hsl, var(--panel), var(--brand) 10%)}
+    main{padding:28px}
+    .section{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px}
+    .section h2{margin:0 0 6px;font-size:20px}
+    .muted{color:var(--muted);font-size:14px}
+    .kv{display:grid;grid-template-columns:220px 1fr;gap:12px}
+    @media (max-width:720px){.kv{grid-template-columns:1fr}}
+    .badge{background:var(--badge);border:1px solid var(--border);padding:4px 8px;border-radius:999px;font-size:12px}
+    .grid{display:grid;gap:12px;grid-template-columns:repeat(12,1fr)} .col-12{grid-column:span 12} .col-6{grid-column:span 6} .col-4{grid-column:span 4}
+    @media (max-width:980px){.col-6,.col-4{grid-column:span 12}}
+    .endpoint-card{border:1px solid var(--border);background:var(--panel);border-radius:14px;padding:16px}
+    .endpoint-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+    .endpoint-head .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .method{font-weight:700;letter-spacing:.5px}
+    .method.GET{color:#22c55e}.method.POST{color:#60a5fa}.method.PUT{color:#f59e0b}.method.DELETE{color:#ef4444}
+    .table{width:100%;border-collapse:collapse;font-size:14px}
+    .table th,.table td{border-bottom:1px solid var(--border);padding:8px 6px;text-align:left}
+    .table tbody tr:nth-child(odd){background:color-mix(in hsl, var(--panel), var(--brand) 4%)}
+    .table th:first-child,.table td:first-child{width:32%}
+    .table th:last-child,.table td:last-child{width:68%}
+    .table th{color:var(--muted);font-weight:500}
+    .subtle{font-size:12px;color:var(--muted)}
+    .bubbles{display:flex;flex-wrap:wrap;gap:10px}
+    .cards{display:grid;gap:12px;grid-template-columns:repeat(12,1fr)}
+    @media(min-width:981px){.cards>.card{grid-column:span 6}} @media(max-width:980px){.cards>.card{grid-column:span 12}}
+    .card{border:1px solid var(--border);background:var(--panel);border-radius:12px;padding:12px}
+    .accordion details{border:1px solid var(--border);background:var(--panel);border-radius:12px;margin-bottom:12px}
+    .accordion summary{list-style:none;padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:8px}
+    .accordion summary::-webkit-details-marker{display:none}
+    .accordion[open] summary{background:color-mix(in hsl, var(--panel), var(--brand) 8%)}
+    .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+    .tab-btn{border:1px solid var(--border);background:transparent;border-radius:999px;padding:6px 10px;cursor:pointer}
+    .tab-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .btn-primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+    nav a.active{background:color-mix(in hsl, var(--panel), var(--brand) 18%)}
+    .bubble{border:1px solid var(--border);background:color-mix(in hsl, var(--panel), var(--brand) 6%);padding:10px 12px;border-radius:999px}
+    .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 14px}
+    .controls select{padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text)}
+    .win{color:var(--accent);font-weight:700}
+  </style>
+</head>
+<body>
+<div class="container">
+  <aside class="sidebar">
+    <div class="brand"><div class="dot" aria-hidden="true"></div><h1>Projenizin Adı – API Docs</h1></div>
+    <div class="control-row">
+      <div class="search"><input id="search" placeholder="Ara: pair / endpoint / açıklama…"></div>
+      <button class="btn" id="themeBtn" title="Tema değiştir (Açık/Koyu)">🌗</button>
+    </div>
+    <nav>
+      <a href="https://scalp.money/2.html#genel">Genel Bakış</a>
+      <a href="https://scalp.money/2.html#kimlik">Kimlik Doğrulama</a>
+      <a href="https://scalp.money/2.html#temel">Temel Bilgiler</a>
+      <a href="https://scalp.money/2.html#hatalar">Hata Kodları</a>
+      <a href="https://scalp.money/2.html#docs">Docs</a>
+      <a href="https://scalp.money/2.html#pair-contents">Pair İçerikleri</a>
+      <a href="https://scalp.money/2.html#endpointler">Endpoint'ler</a>
+      <div class="subtle" style="margin:10px 0 6px;">Pairs</div>
+      <div id="pairsNav"><details open=""><summary class="subtle">Metals</summary><a href="https://scalp.money/2.html#pair-GC">GC • Gold Futures</a><a href="https://scalp.money/2.html#pair-XAU">XAU • Spot Gold</a></details><details open=""><summary class="subtle">FX</summary><a href="https://scalp.money/2.html#pair-EURUSD">EURUSD • EUR/USD</a><a href="https://scalp.money/2.html#pair-6E">6E • Euro FX Futures</a><a href="https://scalp.money/2.html#pair-GBPJPY">GBPJPY • GBP/JPY</a></details><details open=""><summary class="subtle">Energy</summary><a href="https://scalp.money/2.html#pair-CL">CL • Crude Oil Futures</a><a href="https://scalp.money/2.html#pair-WTI">WTI • WTI</a></details></div>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="genel" class="section">
+      <h2>Genel Bakış</h2>
+      <p class="muted">Bu sayfa, API'nizi hızlıca belgelemek için bir başlangıç şablonudur. Pair bazlı TF ayarlarını aşağıdaki bölümden yönetin.</p>
+    </section>
+
+    <section id="kimlik" class="section">
+      <h2>Kimlik Doğrulama</h2>
+      <p>Varsayılan yöntem: <span class="badge">Bearer Token</span></p>
+      <div class="code"><pre><code>GET /v1/kaynaklar
+Authorization: Bearer &lt;SİZİN_API_ANAHTARINIZ&gt;</code></pre></div>
+    </section>
+
+    <section id="temel" class="section">
+      <h2>Temel Bilgiler</h2>
+      <div class="kv">
+        <div><span class="muted">Base URL</span><div><code id="baseUrl">https://api.ornek.com</code></div></div>
+        <div><span class="muted">Versiyon</span><div><span class="badge" id="apiVersion">v1</span></div></div>
+        <div><span class="muted">İçerik Tipi</span><div><span class="badge">application/json</span></div></div>
+        <div><span class="muted">Oran Limiti</span><div><span class="badge" id="rateLimit">60 istek/dk</span></div></div>
+      </div>
+    </section>
+
+    <section id="hatalar" class="section">
+      <h2>Hata Kodları</h2>
+      <table class="table" id="errorsTable"><thead><tr><th>Kod</th><th>Hata</th><th>Açıklama</th></tr></thead><tbody><tr><td><code>400</code></td><td>Bad Request</td><td class="muted">Geçersiz parametre veya eksik alan.</td></tr><tr><td><code>401</code></td><td>Unauthorized</td><td class="muted">Geçersiz veya eksik kimlik doğrulama.</td></tr><tr><td><code>404</code></td><td>Not Found</td><td class="muted">Kaynak bulunamadı.</td></tr></tbody></table>
+    </section>
+
+    <section id="docs" class="section">
+      <h2>Docs • Pair Listesi</h2>
+      <div id="pairList"><table class="table"><thead><tr><th>Pair</th><th>Kısa Ad</th><th>Açıklama</th></tr></thead><tbody><tr style="cursor: pointer;"><td><a href="https://scalp.money/2.html#pair-GC"><code>GC</code></a></td><td>Gold Futures</td><td class="muted">Altın vadeli işlemleri</td></tr><tr style="cursor: pointer;"><td><a href="https://scalp.money/2.html#pair-XAU"><code>XAU</code></a></td><td>Spot Gold</td><td class="muted">XAU/USD spot altın</td></tr><tr style="cursor: pointer;"><td><a href="https://scalp.money/2.html#pair-EURUSD"><code>EURUSD</code></a></td><td>EUR/USD</td><td class="muted">Euro / ABD Doları</td></tr><tr style="cursor: pointer;"><td><a href="https://scalp.money/2.html#pair-6E"><code>6E</code></a></td><td>Euro FX Futures</td><td class="muted">CME 6E kontratı</td></tr><tr style="cursor: pointer;"><td><a href="https://scalp.money/2.html#pair-CL"><code>CL</code></a></td><td>Crude Oil Futures</td><td class="muted">Ham petrol vadeli</td></tr><tr style="cursor: pointer;"><td><a href="https://scalp.money/2.html#pair-WTI"><code>WTI</code></a></td><td>WTI</td><td class="muted">West Texas Intermediate</td></tr><tr style="cursor: pointer;"><td><a href="https://scalp.money/2.html#pair-GBPJPY"><code>GBPJPY</code></a></td><td>GBP/JPY</td><td class="muted">İngiliz Sterlini / Japon Yeni</td></tr></tbody></table></div>
+    </section>
+
+    <section id="pair-contents" class="section">
+      <h2>Pair İçerikleri</h2>
+      <p class="muted">Her pair için zaman aralığı (TF) seçin ve görünüm (Bubble/Tablo) ile ayarları görüntüleyin veya yeni ayar ekleyin.</p>
+      <div id="pairSections" class="accordion"><details id="pair-GC" class="section"><summary><strong>💰 GC</strong> • Gold Futures</summary><p class="subtle">Altın vadeli işlemleri</p><div class="tabs"><button class="tab-btn" data-tf="1h">1h</button><button class="tab-btn" data-tf="2h">2h</button><button class="tab-btn" data-tf="3h">3h</button><button class="tab-btn" data-tf="4h">4h</button><button class="tab-btn" data-tf="6h">6h</button><button class="tab-btn" data-tf="8h">8h</button><button class="tab-btn" data-tf="12h">12h</button><button class="tab-btn active" data-tf="34m">34m</button><button class="tab-btn" data-tf="69m">69m</button><button class="tab-btn" data-tf="1D">1D</button></div><div class="controls"><select data-view="true"><option value="bubble">BUBBLE</option><option value="table">TABLE</option></select><button class="btn btn-primary">Ayar Ekle</button></div><div class="pair-settings"><div class="cards"><div class="card"><div class="subtle">Konfig</div><table class="table"><thead><tr><th>Parametre</th><th>Değer</th></tr></thead><tbody><tr><td>HTF</td><td>34m</td></tr><tr><td>Enable NextDay Algo</td><td>true</td></tr><tr><td>Algo TimeFrame</td><td>1m</td></tr><tr><td>TakeProfit</td><td>0.03%</td></tr><tr><td>Stop Loss</td><td>0.09%</td></tr><tr><td>WinRate</td><td><span class="win">80.88%</span></td></tr></tbody></table></div></div></div></details><details id="pair-XAU" class="section"><summary><strong>🟡 XAU</strong> • Spot Gold</summary><p class="subtle">XAU/USD spot altın</p><div class="tabs"><button class="tab-btn active" data-tf="1h">1h</button><button class="tab-btn" data-tf="2h">2h</button><button class="tab-btn" data-tf="3h">3h</button><button class="tab-btn" data-tf="4h">4h</button><button class="tab-btn" data-tf="6h">6h</button><button class="tab-btn" data-tf="8h">8h</button><button class="tab-btn" data-tf="12h">12h</button><button class="tab-btn" data-tf="34m">34m</button><button class="tab-btn" data-tf="69m">69m</button><button class="tab-btn" data-tf="1D">1D</button></div><div class="controls"><select data-view="true"><option value="bubble">BUBBLE</option><option value="table">TABLE</option></select><button class="btn btn-primary">Ayar Ekle</button></div><div class="pair-settings"><p class="muted">1h için kayıtlı ayar yok. "Ayar Ekle" ile ekleyebilirsiniz.</p></div></details><details id="pair-EURUSD" class="section"><summary><strong>💱 EURUSD</strong> • EUR/USD</summary><p class="subtle">Euro / ABD Doları</p><div class="tabs"><button class="tab-btn" data-tf="1h">1h</button><button class="tab-btn" data-tf="2h">2h</button><button class="tab-btn" data-tf="3h">3h</button><button class="tab-btn" data-tf="4h">4h</button><button class="tab-btn" data-tf="6h">6h</button><button class="tab-btn" data-tf="8h">8h</button><button class="tab-btn" data-tf="12h">12h</button><button class="tab-btn" data-tf="34m">34m</button><button class="tab-btn active" data-tf="69m">69m</button><button class="tab-btn" data-tf="1D">1D</button></div><div class="controls"><select data-view="true"><option value="bubble">BUBBLE</option><option value="table">TABLE</option></select><button class="btn btn-primary">Ayar Ekle</button></div><div class="pair-settings"><div class="cards"><div class="card"><div class="subtle">Konfig</div><table class="table"><thead><tr><th>Parametre</th><th>Değer</th></tr></thead><tbody><tr><td>HTF</td><td>69m</td></tr><tr><td>Enable NextDay Algo</td><td>true</td></tr><tr><td>Algo TimeFrame</td><td>10m</td></tr><tr><td>TakeProfit</td><td>0.08%</td></tr><tr><td>Stop Loss</td><td>0.16%</td></tr><tr><td>WinRate</td><td><span class="win">67.17%</span></td></tr></tbody></table></div></div></div></details><details id="pair-6E" class="section"><summary><strong>💶 6E</strong> • Euro FX Futures</summary><p class="subtle">CME 6E kontratı</p><div class="tabs"><button class="tab-btn active" data-tf="1h">1h</button><button class="tab-btn" data-tf="2h">2h</button><button class="tab-btn" data-tf="3h">3h</button><button class="tab-btn" data-tf="4h">4h</button><button class="tab-btn" data-tf="6h">6h</button><button class="tab-btn" data-tf="8h">8h</button><button class="tab-btn" data-tf="12h">12h</button><button class="tab-btn" data-tf="34m">34m</button><button class="tab-btn" data-tf="69m">69m</button><button class="tab-btn" data-tf="1D">1D</button></div><div class="controls"><select data-view="true"><option value="bubble">BUBBLE</option><option value="table">TABLE</option></select><button class="btn btn-primary">Ayar Ekle</button></div><div class="pair-settings"><div class="cards"><div class="card"><div class="subtle">Konfig</div><table class="table"><thead><tr><th>Parametre</th><th>Değer</th></tr></thead><tbody><tr><td>HTF</td><td>1h</td></tr><tr><td>Enable NextDay Algo</td><td>true</td></tr><tr><td>Algo TimeFrame</td><td>10m</td></tr><tr><td>TakeProfit</td><td>0.14%</td></tr><tr><td>Stop Loss</td><td>0.3%</td></tr><tr><td>WinRate</td><td><span class="win">60%</span></td></tr></tbody></table></div></div></div></details><details id="pair-CL" class="section"><summary><strong>🛢️ CL</strong> • Crude Oil Futures</summary><p class="subtle">Ham petrol vadeli</p><div class="tabs"><button class="tab-btn" data-tf="1h">1h</button><button class="tab-btn" data-tf="2h">2h</button><button class="tab-btn" data-tf="3h">3h</button><button class="tab-btn active" data-tf="4h">4h</button><button class="tab-btn" data-tf="6h">6h</button><button class="tab-btn" data-tf="8h">8h</button><button class="tab-btn" data-tf="12h">12h</button><button class="tab-btn" data-tf="34m">34m</button><button class="tab-btn" data-tf="69m">69m</button><button class="tab-btn" data-tf="1D">1D</button></div><div class="controls"><select data-view="true"><option value="bubble">BUBBLE</option><option value="table">TABLE</option></select><button class="btn btn-primary">Ayar Ekle</button></div><div class="pair-settings"><div class="cards"><div class="card"><div class="subtle">Konfig</div><table class="table"><thead><tr><th>Parametre</th><th>Değer</th></tr></thead><tbody><tr><td>HTF</td><td>4h</td></tr><tr><td>Enable NextDay Algo</td><td>true</td></tr><tr><td>Algo TimeFrame</td><td>10m</td></tr><tr><td>TakeProfit</td><td>0.14%</td></tr><tr><td>Stop Loss</td><td>0.3%</td></tr><tr><td>WinRate</td><td><span class="win">77.20%</span></td></tr></tbody></table></div></div></div></details><details id="pair-WTI" class="section"><summary><strong>🛢️ WTI</strong> • WTI</summary><p class="subtle">West Texas Intermediate</p><div class="tabs"><button class="tab-btn active" data-tf="1h">1h</button><button class="tab-btn" data-tf="2h">2h</button><button class="tab-btn" data-tf="3h">3h</button><button class="tab-btn" data-tf="4h">4h</button><button class="tab-btn" data-tf="6h">6h</button><button class="tab-btn" data-tf="8h">8h</button><button class="tab-btn" data-tf="12h">12h</button><button class="tab-btn" data-tf="34m">34m</button><button class="tab-btn" data-tf="69m">69m</button><button class="tab-btn" data-tf="1D">1D</button></div><div class="controls"><select data-view="true"><option value="bubble">BUBBLE</option><option value="table">TABLE</option></select><button class="btn btn-primary">Ayar Ekle</button></div><div class="pair-settings"><p class="muted">1h için kayıtlı ayar yok. "Ayar Ekle" ile ekleyebilirsiniz.</p></div></details><details id="pair-GBPJPY" class="section"><summary><strong>💷 GBPJPY</strong> • GBP/JPY</summary><p class="subtle">İngiliz Sterlini / Japon Yeni</p><div class="tabs"><button class="tab-btn active" data-tf="1h">1h</button><button class="tab-btn" data-tf="2h">2h</button><button class="tab-btn" data-tf="3h">3h</button><button class="tab-btn" data-tf="4h">4h</button><button class="tab-btn" data-tf="6h">6h</button><button class="tab-btn" data-tf="8h">8h</button><button class="tab-btn" data-tf="12h">12h</button><button class="tab-btn" data-tf="34m">34m</button><button class="tab-btn" data-tf="69m">69m</button><button class="tab-btn" data-tf="1D">1D</button></div><div class="controls"><select data-view="true"><option value="bubble">BUBBLE</option><option value="table">TABLE</option></select><button class="btn btn-primary">Ayar Ekle</button></div><div class="pair-settings"><p class="muted">1h için kayıtlı ayar yok. "Ayar Ekle" ile ekleyebilirsiniz.</p></div></details></div>
+    </section>
+
+    <section id="endpointler" class="section">
+      <h2>Endpoint'ler</h2>
+      <div class="grid" id="endpointsGrid"></div>
+    </section>
+
+    <div class="footer">© <span id="year">2025</span> Projenizin Adı.</div>
+  </main>
+</div>
+
+<script>
+  // ====== Config & Data ======
+  const SETTINGS = { baseUrl: "https://api.ornek.com", apiVersion: "v1", rateLimit: "60 istek/dk" };
+  const ERROR_CODES = [
+    { code: 400, title: "Bad Request", desc: "Geçersiz parametre veya eksik alan." },
+    { code: 401, title: "Unauthorized", desc: "Geçersiz veya eksik kimlik doğrulama." },
+    { code: 404, title: "Not Found", desc: "Kaynak bulunamadı." }
+  ];
+  const DOC_PAIRS = [
+    { code: 'GC', name: 'Gold Futures', desc: 'Altın vadeli işlemleri' },
+    { code: 'XAU', name: 'Spot Gold', desc: 'XAU/USD spot altın' },
+    { code: 'EURUSD', name: 'EUR/USD', desc: 'Euro / ABD Doları' },
+    { code: '6E', name: 'Euro FX Futures', desc: 'CME 6E kontratı' },
+    { code: 'CL', name: 'Crude Oil Futures', desc: 'Ham petrol vadeli' },
+    { code: 'WTI', name: 'WTI', desc: 'West Texas Intermediate' },
+    { code: 'GBPJPY', name: 'GBP/JPY', desc: 'İngiliz Sterlini / Japon Yeni' },
+  ];
+  const DEFAULT_TFS = ['1h','2h','3h','4h','6h','8h','12h','34m','69m','1D'];
+
+  const DATA_URL = 'data.json';
+  let DATA_CACHE = {};
+  const DATA_FALLBACK = {
+    "GC": {
+      "34m": { "HTF": "34m", "Enable NextDay Algo": true, "Algo TimeFrame": "1m", "TakeProfit": "0.03%", "Stop Loss": "0.09%", "WinRate": "80.88%" },
+      "69m": { "HTF": "69m", "Enable NextDay Algo": true, "Algo TimeFrame": "1m", "TakeProfit": "0.03%", "Stop Loss": "0.09%", "WinRate": "81.21%" },
+      "6h": { "HTF": "6h", "Enable NextDay Algo": true, "Algo TimeFrame": "1m", "TakeProfit": "0.03%", "Stop Loss": "0.09%", "WinRate": "81.35%" },
+      "12h": { "HTF": "12h", "Enable NextDay Algo": true, "Algo TimeFrame": "1m", "TakeProfit": "0.03%", "Stop Loss": "0.09%", "WinRate": "81.96%" }
+    },
+    "XAU": {},
+    "EURUSD": {
+      "69m": { "HTF": "69m", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.08%", "Stop Loss": "0.16%", "WinRate": "67.17%" },
+      "6h": [
+        { "HTF": "6h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.08%", "Stop Loss": "0.16%", "WinRate": "76.22%" },
+        { "HTF": "6h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.08%", "Stop Loss": "0.2%", "WinRate": "79%" }
+      ],
+      "8h": { "HTF": "8h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.08%", "Stop Loss": "0.16%", "WinRate": "76%" },
+      "12h": { "HTF": "12h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.08%", "Stop Loss": "0.16%", "WinRate": "76.22%" }
+    },
+    "6E": {
+      "1h": { "HTF": "1h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "60%" },
+      "2h": { "HTF": "2h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "71.77%" },
+      "3h": { "HTF": "3h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "74.85%" },
+      "4h": { "HTF": "4h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "76.20%" },
+      "6h": { "HTF": "6h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "78.21%" },
+      "8h": { "HTF": "8h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "76.84%" },
+      "12h": { "HTF": "12h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "75.22%" },
+      "1D": { "HTF": "1D", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "73.98%" }
+    },
+    "CL": {
+      "4h": { "HTF": "4h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "77.20%" },
+      "6h": { "HTF": "6h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "78.63%" },
+      "8h": { "HTF": "8h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "77.10%" },
+      "12h": { "HTF": "12h", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "77.09%" },
+      "1D": { "HTF": "1D", "Enable NextDay Algo": true, "Algo TimeFrame": "10m", "TakeProfit": "0.14%", "Stop Loss": "0.3%", "WinRate": "78.68%" }
+    },
+    "WTI": {},
+    "GBPJPY": {}
+  };
+
+  const STORAGE_SETTINGS_PREFIX = 'pairSettings.'; // kullanıcı eklemeleri
+  let ENDPOINTS = [];
+
+  // ====== Helpers ======
+  const qs = (s, el=document) => el.querySelector(s);
+  const el = (tag, attrs={}) => { const n=document.createElement(tag); Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v)); return n; };
+  const asArray = (x)=> Array.isArray(x) ? x : (x && typeof x==='object' ? [x] : []);
+
+  async function loadExternalData(){
+    try{ const res = await fetch(DATA_URL, {cache:'no-store'}); if(res.ok){ DATA_CACHE = await res.json(); } else { DATA_CACHE = DATA_FALLBACK; } }
+    catch(e){ DATA_CACHE = DATA_FALLBACK; }
+  }
+
+  function mergeTF(base={}, override={}){
+    const out={...base};
+    Object.keys(override||{}).forEach(tf=>{
+      if(base[tf]===undefined) out[tf]=override[tf];
+      else out[tf]=[...asArray(base[tf]), ...asArray(override[tf])];
+    });
+    return out;
+  }
+
+  function loadPairSettings(code){
+    const ext = (DATA_CACHE && DATA_CACHE[code]) ? DATA_CACHE[code] : {};
+    try{ const raw=localStorage.getItem(STORAGE_SETTINGS_PREFIX+code); if(!raw) return ext; const local=JSON.parse(raw); return mergeTF(ext, local); }
+    catch(e){ return ext; }
+  }
+  function savePairSettings(code,obj){ try{ localStorage.setItem(STORAGE_SETTINGS_PREFIX+code, JSON.stringify(obj)); }catch(e){} }
+
+  // ====== Render pieces ======
+  function setBasics(){ qs('#baseUrl').textContent=SETTINGS.baseUrl; qs('#apiVersion').textContent=SETTINGS.apiVersion; qs('#rateLimit').textContent=SETTINGS.rateLimit; qs('#year').textContent=new Date().getFullYear(); }
+
+  function renderErrors(){ const tbody=qs('#errorsTable tbody'); tbody.innerHTML=''; ERROR_CODES.forEach(e=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td><code>${e.code}</code></td><td>${e.title}</td><td class="muted">${e.desc}</td>`; tbody.appendChild(tr); }); }
+
+  function renderDocs(pairs=DOC_PAIRS){ const wrap=qs('#pairList'); const table=document.createElement('table'); table.className='table'; table.innerHTML=`<thead><tr><th>Pair</th><th>Kısa Ad</th><th>Açıklama</th></tr></thead><tbody></tbody>`; pairs.forEach(p=>{ const tr=document.createElement('tr'); tr.style.cursor='pointer'; tr.innerHTML=`<td><a href="#pair-${p.code}"><code>${p.code}</code></a></td><td>${p.name}</td><td class="muted">${p.desc}</td>`; tr.addEventListener('click', ()=>{ location.hash = `#pair-${p.code}`; }); table.querySelector('tbody').appendChild(tr); }); wrap.innerHTML=''; wrap.appendChild(table); }
+
+  function renderPairsNav(pairs=DOC_PAIRS){
+    const groups={ Metals:['GC','XAU'], FX:['EURUSD','6E','GBPJPY'], Energy:['CL','WTI'] };
+    const nav=qs('#pairsNav'); if(!nav) return; nav.innerHTML='';
+    Object.entries(groups).forEach(([title, list])=>{
+      const det=document.createElement('details'); det.open=true; const sum=document.createElement('summary'); sum.textContent=title; sum.className='subtle'; det.appendChild(sum);
+      list.forEach(code=>{ const p=pairs.find(x=>x.code===code); if(!p) return; const a=document.createElement('a'); a.href=`#pair-${p.code}`; a.textContent=`${p.code} • ${p.name}`; det.appendChild(a); });
+      nav.appendChild(det);
+    });
+  }
+
+  function getPairIcon(code){ const map={GC:'💰',XAU:'🟡',EURUSD:'💱','6E':'💶',CL:'🛢️',WTI:'🛢️',GBPJPY:'💷'}; return map[code]||'📈'; }
+  function listTFsForPair(code){ const current=loadPairSettings(code)||{}; const keys=Object.keys(current); const set=new Set([...DEFAULT_TFS, ...keys]); return [...set]; }
+
+  function renderPairSections(pairs=DOC_PAIRS){
+    const wrap=qs('#pairSections'); if(!wrap) return; wrap.innerHTML='';
+    pairs.forEach(p=>{
+      const det=document.createElement('details'); det.id=`pair-${p.code}`; det.className='section';
+      const sum=document.createElement('summary'); sum.innerHTML=`<strong>${getPairIcon(p.code)} ${p.code}</strong> • ${p.name}`; det.appendChild(sum);
+      const hint=document.createElement('p'); hint.className='subtle'; hint.textContent=p.desc||''; det.appendChild(hint);
+
+      const tabs=document.createElement('div'); tabs.className='tabs'; const tfs=listTFsForPair(p.code); let activeTF=(Object.keys(loadPairSettings(p.code)||{})[0])||tfs[0];
+      tfs.forEach(tf=>{ const b=document.createElement('button'); b.className='tab-btn'; b.textContent=tf; b.dataset.tf=tf; tabs.appendChild(b); }); det.appendChild(tabs);
+
+      const ctr=document.createElement('div'); ctr.className='controls'; const viewSel=el('select',{'data-view':'true'}); ['bubble','table'].forEach(v=>{ const o=el('option'); o.value=v; o.textContent=v.toUpperCase(); viewSel.appendChild(o); }); viewSel.value='table'; const addBtn=el('button',{class:'btn btn-primary'}); addBtn.textContent='Ayar Ekle'; ctr.appendChild(viewSel); ctr.appendChild(addBtn); det.appendChild(ctr);
+      const settingsWrap=document.createElement('div'); settingsWrap.className='pair-settings'; det.appendChild(settingsWrap);
+
+      function setActive(tf){ activeTF=tf; [...tabs.querySelectorAll('.tab-btn')].forEach(x=>x.classList.toggle('active', x.dataset.tf===tf)); renderSettingsDisplay(p.code, tf, viewSel.value, settingsWrap); }
+      tabs.addEventListener('click', (e)=>{ const btn=e.target.closest('.tab-btn'); if(!btn) return; setActive(btn.dataset.tf); });
+      viewSel.addEventListener('change',()=>setActive(activeTF));
+      addBtn.addEventListener('click',()=>{ addSettingFlow(p.code, activeTF, settingsWrap, viewSel.value); });
+
+      setActive(activeTF);
+      wrap.appendChild(det);
+    });
+  }
+
+  function renderSettingsDisplay(code, tf, view, mount){
+    const all=loadPairSettings(code)||{}; const conf=all[tf]; mount.innerHTML=''; if(!conf){ const p=document.createElement('p'); p.className='muted'; p.textContent=`${tf} için kayıtlı ayar yok. "Ayar Ekle" ile ekleyebilirsiniz.`; mount.appendChild(p); return; }
+    const list=Array.isArray(conf)? conf : [conf];
+    if(view==='table'){
+      const wrap=document.createElement('div'); wrap.className='cards';
+      list.forEach((cfg, idx)=>{
+        const card=document.createElement('div'); card.className='card';
+        const title=document.createElement('div'); title.className='subtle'; title.textContent=list.length>1?`Konfig #${idx+1}`:'Konfig'; card.appendChild(title);
+        const table=document.createElement('table'); table.className='table'; table.innerHTML=`<thead><tr><th>Parametre</th><th>Değer</th></tr></thead><tbody></tbody>`;
+        Object.entries(cfg).forEach(([k,v])=>{ const tr=document.createElement('tr'); const value=k==='WinRate'?`<span class="win">${v}</span>`:String(v); tr.innerHTML=`<td>${k}</td><td>${value}</td>`; table.querySelector('tbody').appendChild(tr); });
+        card.appendChild(table); wrap.appendChild(card);
+      });
+      mount.appendChild(wrap);
+    } else {
+      list.forEach((cfg, idx)=>{ const title=document.createElement('div'); title.className='subtle'; title.textContent=list.length>1?`Konfig #${idx+1}`:'Konfig'; const box=document.createElement('div'); box.className='bubbles'; Object.entries(cfg).forEach(([k,v])=>{ const b=document.createElement('div'); b.className='bubble'; if(k==='WinRate'){ b.innerHTML=`<span class="win">${k}: ${v}</span>`; } else { b.textContent=`${k}: ${v}`; } box.appendChild(b); }); mount.appendChild(title); mount.appendChild(box); });
+    }
+  }
+
+  function addSettingFlow(code, tf, mount, view){
+    const current=loadPairSettings(code)||{}; const baseAny=current[tf]; const base=Array.isArray(baseAny)? baseAny[0] : (baseAny||{});
+    const htf=prompt(`HTF (${base.HTF||tf}):`, base.HTF||tf)||tf; const ena=prompt(`Enable NextDay Algo (true/false)`, String(!!base['Enable NextDay Algo'])); const atf=prompt(`Algo TimeFrame (örn: 10m)`, base['Algo TimeFrame']||''); const tp=prompt(`TakeProfit (örn: 0.14%)`, base['TakeProfit']||''); const sl=prompt(`Stop Loss (örn: 0.3%)`, base['Stop Loss']||''); const wr=prompt(`WinRate (örn: 72%)`, base['WinRate']||'');
+    const next={ HTF:htf, 'Enable NextDay Algo':(/^true|1|yes|on|tick$/i).test(ena||''), 'Algo TimeFrame':atf, 'TakeProfit':tp, 'Stop Loss':sl, 'WinRate':wr };
+    if(current[tf]===undefined) current[tf]=[next]; else if(Array.isArray(current[tf])) current[tf].push(next); else current[tf]=[current[tf], next];
+    savePairSettings(code,current); renderSettingsDisplay(code, tf, view, mount);
+  }
+
+  function renderEndpoints(list=ENDPOINTS){ const grid=qs('#endpointsGrid'); grid.innerHTML=''; list.forEach(ep=>{ const card=document.createElement('div'); card.className='endpoint-card col-6'; card.innerHTML=`<div class="endpoint-head"><div class="meta"><span class="badge method ${ep.method}">${ep.method||''}</span><code>${ep.path||''}</code><span class="badge">${ep.title||''}</span></div></div><p>${ep.desc||''}</p>`; grid.appendChild(card); }); }
+
+  function bindTheme(){ const btn=qs('#themeBtn'); if(!btn) return; btn.addEventListener('click',()=>{ const cur=document.documentElement.getAttribute('data-theme')||'light'; const next=cur==='light'?'dark':'light'; document.documentElement.setAttribute('data-theme', next); }); }
+
+  function bindSearch(){ const input=qs('#search'); if(!input) return; input.addEventListener('input',()=>{ const q=input.value.toLowerCase(); const epFiltered=ENDPOINTS.filter(ep=> (ep.method||'').toLowerCase().includes(q)||(ep.path||'').toLowerCase().includes(q)||(ep.title||'').toLowerCase().includes(q)||(ep.desc||'').toLowerCase().includes(q)); renderEndpoints(epFiltered.length||!q?epFiltered:ENDPOINTS); const pFiltered=DOC_PAIRS.filter(p=> p.code.toLowerCase().includes(q)||(p.name||'').toLowerCase().includes(q)||(p.desc||'').toLowerCase().includes(q)); const pairsToUse=pFiltered.length||!q?pFiltered:DOC_PAIRS; renderPairsNav(pairsToUse); renderPairSections(pairsToUse); renderDocs(pairsToUse); }); }
+
+  function bindScrollSpy(){ const sections=[...document.querySelectorAll('details.section')]; const links=[...document.querySelectorAll('#pairsNav a')]; if(!sections.length||!links.length) return; const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a])); const obs=new IntersectionObserver((entries)=>{ entries.forEach(e=>{ const id=e.target.id; const link=map.get(id); if(!link) return; if(e.isIntersecting){ links.forEach(l=>l.classList.remove('active')); link.classList.add('active'); } }); },{root:null,rootMargin:'-40% 0px -55% 0px',threshold:0}); sections.forEach(sec=>obs.observe(sec)); }
+
+  // ====== Self-tests (console) ======
+  function runSelfTests(){
+    const log=(name, ok)=>console.log(`TEST:${name} -> ${ok?'OK':'FAIL'}`);
+    // asArray
+    log('asArray(null)->[]', JSON.stringify(asArray(null))==='[]');
+    log('asArray(obj)->[obj]', Array.isArray(asArray({a:1})) && asArray({a:1}).length===1);
+    // mergeTF
+    const a={ '6h':{x:1} }, b={ '6h':{y:2}, '8h':{z:3} }; const m=mergeTF(a,b);
+    log('mergeTF combine same TF -> array', Array.isArray(m['6h']) && m['6h'].length===2 && m['8h'] && !Array.isArray(m['8h']));
+    // data loaded
+    log('DATA_CACHE has content', Object.keys(DATA_CACHE||{}).length>0);
+    // renderPairsNav executes without throwing
+    try{ renderPairsNav(DOC_PAIRS); log('renderPairsNav runnable', true);}catch(e){ log('renderPairsNav runnable', false); }
+  }
+
+  // ====== Init ======
+  (async function(){
+    try{
+      await loadExternalData();
+      if(!Object.keys(DATA_CACHE||{}).length) DATA_CACHE = DATA_FALLBACK;
+      setBasics();
+      renderErrors();
+      renderDocs();
+      renderPairsNav();
+      renderPairSections();
+      renderEndpoints();
+      bindTheme();
+      bindSearch();
+      bindScrollSpy();
+      runSelfTests();
+      console.log('Init: OK');
+    }catch(e){ console.error('Init hatası:', e); }
+  })();
+</script>
+
+
+<div id="give-freely-root-ejkiikneibegknkgimmihdpcbcedgmpo" class="give-freely-root" data-extension-id="ejkiikneibegknkgimmihdpcbcedgmpo" data-extension-name="Volume Booster" style="display: block;"><template shadowrootmode="open"><style>
+  :host {
+    all: initial;
+  }
+
+  .gf-scroll-remove::-webkit-scrollbar {
+    border-radius-bottom-right: 15px;
+  }
+
+  button {
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  .give-freely-close-button:hover {
+    opacity: 0.7;
+  }
+
+  input[type="radio"] {
+    margin-right: 8px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #e5e5e5;
+    margin: 1em 0;
+  }
+
+  @media (max-width: 600px), (max-height: 480px) {
+    #give-freely-checkout-popup {
+      display: none !important;
+    }
+  }
+</style><div><div class="gf-app"></div></div></template></div></body></html>

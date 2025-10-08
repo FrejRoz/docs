@@ -1,0 +1,191 @@
+{
+  "GC": {
+    "34m": {
+      "HTF": "34m",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "1m",
+      "TakeProfit": "0.03%",
+      "Stop Loss": "0.09%",
+      "WinRate": "80.88%"
+    },
+    "69m": {
+      "HTF": "69m",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "1m",
+      "TakeProfit": "0.03%",
+      "Stop Loss": "0.09%",
+      "WinRate": "81.21%"
+    },
+    "6h": {
+      "HTF": "6h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "1m",
+      "TakeProfit": "0.03%",
+      "Stop Loss": "0.09%",
+      "WinRate": "81.35%"
+    },
+    "12h": {
+      "HTF": "12h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "1m",
+      "TakeProfit": "0.03%",
+      "Stop Loss": "0.09%",
+      "WinRate": "81.96%"
+    }
+  },
+  "XAU": {},
+  "EURUSD": {
+    "69m": {
+      "HTF": "69m",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.08%",
+      "Stop Loss": "0.16%",
+      "WinRate": "67.17%"
+    },
+    "6h": [
+      {
+        "HTF": "6h",
+        "Enable NextDay Algo": true,
+        "Algo TimeFrame": "10m",
+        "TakeProfit": "0.08%",
+        "Stop Loss": "0.16%",
+        "WinRate": "76.22%"
+      },
+      {
+        "HTF": "6h",
+        "Enable NextDay Algo": true,
+        "Algo TimeFrame": "10m",
+        "TakeProfit": "0.08%",
+        "Stop Loss": "0.2%",
+        "WinRate": "79%"
+      }
+    ],
+    "8h": {
+      "HTF": "8h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.08%",
+      "Stop Loss": "0.16%",
+      "WinRate": "76%"
+    },
+    "12h": {
+      "HTF": "12h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.08%",
+      "Stop Loss": "0.16%",
+      "WinRate": "76.22%"
+    }
+  },
+  "6E": {
+    "1h": {
+      "HTF": "1h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "60%"
+    },
+    "2h": {
+      "HTF": "2h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "71.77%"
+    },
+    "3h": {
+      "HTF": "3h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "74.85%"
+    },
+    "4h": {
+      "HTF": "4h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "76.20%"
+    },
+    "6h": {
+      "HTF": "6h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "78.21%"
+    },
+    "8h": {
+      "HTF": "8h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "76.84%"
+    },
+    "12h": {
+      "HTF": "12h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "75.22%"
+    },
+    "1D": {
+      "HTF": "1D",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "73.98%"
+    }
+  },
+  "CL": {
+    "4h": {
+      "HTF": "4h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "77.20%"
+    },
+    "6h": {
+      "HTF": "6h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "78.63%"
+    },
+    "8h": {
+      "HTF": "8h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "77.10%"
+    },
+    "12h": {
+      "HTF": "12h",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "77.09%"
+    },
+    "1D": {
+      "HTF": "1D",
+      "Enable NextDay Algo": true,
+      "Algo TimeFrame": "10m",
+      "TakeProfit": "0.14%",
+      "Stop Loss": "0.3%",
+      "WinRate": "78.68%"
+    }
+  },
+  "WTI": {},
+  "GBPJPY": {}
+}
